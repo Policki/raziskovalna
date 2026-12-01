@@ -1,0 +1,101 @@
+:root {
+    --font-heading: 'Fraunces', serif;
+    --font-body: 'DM Sans', sans-serif;
+    --font-mono: 'IBM Plex Mono', monospace;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background-color: #f8f5eb;
+    font-family: var(--font-body);
+}
+
+header {
+    height: 85px;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 0 80px;
+    border-bottom: 2px solid #CECDBE;
+}
+
+.logo {
+    background-color: grey;
+    height: 35px;
+    width: 100px;
+    margin-right: auto;
+}
+
+.dodajBTN {
+    height: 46px;
+    width: 155px;
+    border-radius: 4px;
+    border: none;
+    background-color: #B5402D;
+    color: #f8f5eb;
+    cursor: pointer;
+    font-family: var(--font-body);
+    font-size: 16px;
+}
+
+.dodajBTN:hover {
+    background-color: #a92f1c;
+    transition: 1s;
+}
+
+.profil {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.slika {
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    background-color: #D6E1CA;
+    color: #264936;
+    font-size: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.profil-meni {
+    position: relative;
+}
+
+.profil-meni summary {
+    cursor: pointer;
+    padding: 10px;
+}
+
+.meni {
+    position: absolute;
+    right: 0;
+    top: 100%;
+    min-width: 180px;
+    background-color: #f8f5eb;
+    border: 1px solid #e6dfc6;
+    border-radius: 6px;
+    box-shadow: 0 4px 12px #00000015;
+    z-index: 10;
+    overflow: hidden;
+}
+
+.meni a {
+    display: block;
+    padding: 12px;
+    text-decoration: none;
+    color: #264936;
+}
+
+.meni a:hover {
+    background-color: #e6dfc6;
+    transition: 1.5s;
+}
