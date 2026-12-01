@@ -1,25 +1,61 @@
+<!DOCTYPE html>
+<html lang="sl">
 
-    <!DOCTYPE html>
-    <html lang="en">
-    <head>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <link rel="stylesheet" href="prijava.css">
-        <title>Prijavna stran</title>
-    </head>
-    <body>
-        <div class="all-content">
-            <div class="zgornji-del">
-                <div class="header">
-                    <p>LOGO</p>
-                    <div class="spacer"></div>
-                        <p><a href=""></a>Še nimate računa?</p>
-                    <DIV class="spacer1"></DIV>
-                    <div class="gumb-registracija">
-                        <p>Registracija</p>
-                    </div>
-                </div>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,600&family=DM+Sans:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="prijava.css">
+    <title>Prijavna stran</title>
+</head>
+
+<body>
+    <div class="all-content">
+
+        <header class="header">
+            <p class="logo">LOGO</p>
+            <div class="header-desno">
+                <p>Še nimate računa?</p>
+                <a href="" class="gumb-registracija">Registracija</a>
             </div>
-        </div>
-    </body>
-    </html>
+        </header>
+
+        <main class="spodnji-del">
+            <div class="prijavni-del">
+
+                <div class="napis">
+                    <a href="index.html" class="nazaj">← Nazaj na začetno stran</a>
+                    <p class="oznaka">Prijava</p>
+                    <h1 class="naslov">Dobrodošli <em>nazaj!</em></h1>
+                    <p class="podnaslov">Prijavite se v svoj račun, da nadaljujete.</p>
+                </div>
+
+                <form action="">
+                    <input type="email" placeholder="ime.priimek@sola.si">
+                    <input type="password" placeholder="Vnesite geslo">
+
+                    <div class="checkbox">
+                        <input type="checkbox" id="remember-me">
+                        <label for="remember-me">Zapomni si me</label>
+                    </div>
+
+                    <button type="submit">Prijava</button>
+                </form>
+
+                <a href="" class="pozabljeno-geslo">Pozabljeno geslo?</a>
+
+            </div>
+        </main>
+
+        <footer class="footer">
+            <p>© 2024 Vaše podjetje. Vse pravice pridržane.</p>
+        </footer>
+
+    </div>
+</body>
+
+</html>
