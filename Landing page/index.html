@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="sl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Wiki-gradiva – izmenjava učnih gradiv</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;700&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="index.css" />
+</head>
+<body>
+
+  <header>
+    <a href="/" class="logo"><span>📖</span>Wiki-gradiva</a>
+    <nav>
+      <a href="#kako">Kako deluje</a>
+      <a href="#gradiva">Gradiva</a>
+      <a href="#platforma">O platformi</a>
+    </nav>
+    <div class="gumbi">
+      <a href="/prijava" class="btn">Prijava</a>
+      <a href="/registracija" class="btn btn-red">Registracija</a>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div>
+      <div class="oznaka mono">Gradiva, da te ne poliva.</div>
+      <h1>Dobri zapiski <em>krožijo.</em></h1>
+      <p>Poišči gradivo za naslednji test ali maturo. Svoje zapiske deli z drugimi dijaki.</p>
+      <div class="gumbi">
+        <a href="#gradiva" class="btn btn-red">Razišči gradiva</a>
+        <a href="/nalozi" class="btn">Deli svoje zapiske</a>
+      </div>
+    </div>
+
+    <div class="predogled">
+      <div class="kartica">
+        <div class="pot mono">Izmenjava radikala / Predogled gradiva</div>
+        <div class="pot mono">Matematika / 3. letnik</div>
+        <h3>Kvadratna funkcija</h3>
+        <div class="graf">
+          <svg viewBox="0 0 150 100">
+            <g stroke="#e6e0cf" stroke-width="1">
+              <path d="M0 25H150M0 50H150M0 75H150M25 0V100M50 0V100M75 0V100M100 0V100M125 0V100"/>
+            </g>
+            <path d="M0 50H150M75 0V100" stroke="#232E28" stroke-width="1"/>
+            <path d="M10 5 Q75 160 140 5" fill="none" stroke="#B5402D" stroke-width="2"/>
+            <circle cx="75" cy="52" r="3" fill="#B5402D"/>
+          </svg>
+          <div>
+            <div class="formula">f(x) = x² − 1</div>
+            <div style="font-size:14px;margin-top:var(--s2)">Teme parabole</div>
+            <div class="mono" style="color:var(--red);font-size:10px">T (0, −1)</div>
+          </div>
+        </div>
+        <div class="noga mono"><span>PDF / Stran 1</span><b>Prenesi ↓</b></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="polica" id="gradiva">
+    <aside>
+      <div class="oznaka mono">Zbirka gradiv</div>
+      <h2>Na skupni polici</h2>
+      <div class="filtri">
+        <input type="search" placeholder="Poišči naslov ali ključno besedo">
+        <div class="vrsta">
+          <button class="btn">Predmet ⌄</button>
+          <button class="btn">Letnik ⌄</button>
+          <button class="btn">Šola ⌄</button>
+        </div>
+      </div>
+    </aside>
+
+    <ul class="gradiva">
+      <li><a href="/gradivo/1" class="gradivo">
+        <span class="ikona i-yellow">f</span>
+        <span class="naslov">Zbirka formul</span>
+        <span class="predmet">Matematika</span>
+        <span class="letnik">3. letnik</span>
+        <span class="tip mono">PDF</span>
+        <span class="puscica">↗</span>
+      </a></li>
+      <li><a href="/gradivo/2" class="gradivo">
+        <span class="ikona i-pink">Aa</span>
+        <span class="naslov">Književna obdobja</span>
+        <span class="predmet">Slovenščina</span>
+        <span class="letnik">2. letnik</span>
+        <span class="tip mono">PDF</span>
+        <span class="puscica">↗</span>
+      </a></li>
+      <li><a href="/gradivo/3" class="gradivo">
+        <span class="ikona i-sage">β</span>
+        <span class="naslov">Zapiski za maturo</span>
+        <span class="predmet">Biologija</span>
+        <span class="letnik">4. letnik</span>
+        <span class="tip mono">PDF</span>
+        <span class="puscica">↗</span>
+      </a></li>
+      <li><a href="/gradivo/4" class="gradivo">
+        <span class="ikona i-line">§</span>
+        <span class="naslov">Prva svetovna vojna</span>
+        <span class="predmet">Zgodovina</span>
+        <span class="letnik">3. letnik</span>
+        <span class="tip mono">PPTX</span>
+        <span class="puscica">↗</span>
+      </a></li>
+    </ul>
+  </section>
+
+</body>
+</html>
