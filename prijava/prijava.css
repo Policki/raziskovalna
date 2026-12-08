@@ -18,13 +18,23 @@
 
 html, body {
     margin: 0;
-    height: 100%;
+}
+
+html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
 }
 
 body {
     background: var(--ozadje);
     font-family: var(--font-body);
     color: var(--ink);
+    overflow-x: hidden;
+    overflow-wrap: break-word;
+}
+
+img, svg, video {
+    max-width: 100%;
 }
 
 p, h1, h2, ul {
@@ -40,14 +50,17 @@ a {
     display: flex;
     flex-direction: column;
     min-height: 100vh;
+    min-height: calc(var(--vh, 1dvh) * 100);   /* --vh nastavi skupno/fiksni-zoom.js */
 }
 
-
+/* ================= GLAVA ================= */
 .header {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 14px 40px;
+    gap: 16px;
+    flex-wrap: wrap;
+    padding: 14px clamp(16px, calc(var(--vw, 1vw) * 4), 40px);
     border-bottom: 1px solid var(--crta);
 }
 
@@ -92,16 +105,23 @@ a {
     color: var(--ozadje);
 }
 
+/* ================= DVA STOLPCA ================= */
 .spodnji-del {
     flex: 1;
     display: grid;
     grid-template-columns: 1fr 1fr;
 }
 
+/* stolpca se lahko skrčita pod širino vsebine (brez vodoravnega drsenja) */
+.spodnji-del > * {
+    min-width: 0;
+}
+
+/* ================= LEVO ================= */
 .levo {
     display: flex;
     justify-content: center;
-    padding: 40px 40px 48px;
+    padding: clamp(24px, calc(var(--vw, 1vw) * 4), 40px) clamp(20px, calc(var(--vw, 1vw) * 4), 40px) clamp(32px, calc(var(--vw, 1vw) * 5), 48px);
 }
 
 .prijavni-del {
@@ -132,7 +152,7 @@ a {
 .naslov {
     font-family: var(--font-heading);
     font-weight: 600;
-    font-size: 56px;
+    font-size: clamp(36px, calc(var(--vw, 1vw) * 5), 56px);
     line-height: 1.05;
     letter-spacing: -0.02em;
     margin-bottom: 14px;
@@ -150,7 +170,7 @@ a {
     margin-bottom: 28px;
 }
 
-
+/* ---------- Obrazec ---------- */
 form {
     display: flex;
     flex-direction: column;
@@ -170,8 +190,10 @@ form {
 
 .polje-vrstica {
     display: flex;
+    flex-wrap: wrap;
     justify-content: space-between;
     align-items: baseline;
+    gap: 4px 12px;
 }
 
 .pozabljeno-geslo {
@@ -227,7 +249,7 @@ form {
     cursor: pointer;
 }
 
-
+/* ---------- Checkbox ---------- */
 .checkbox {
     display: flex;
     align-items: center;
@@ -247,7 +269,7 @@ form {
     cursor: pointer;
 }
 
-
+/* ---------- Gumbi ---------- */
 .gumb-glavni,
 .gumb-drugi {
     width: 100%;
@@ -280,7 +302,28 @@ form {
     color: var(--papir);
 }
 
+/* ALI z črtama */
+.ali {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: -4px 0;
+}
 
+.ali::before,
+.ali::after {
+    content: "";
+    flex: 1;
+    border-top: 1px solid var(--crta);
+}
+
+.ali span {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--siva);
+}
 
 .registracija-spodaj {
     margin-top: 24px;
@@ -298,12 +341,24 @@ form {
     text-decoration: underline;
 }
 
-
+/* ================= DESNO ================= */
 .desno {
+    --desno-sirina: 480px;
     background: var(--zelena-ozadje);
     display: flex;
     flex-direction: column;
-    padding: 36px 40px 40px;
+    padding: clamp(24px, calc(var(--vw, 1vw) * 3.5), 36px) clamp(20px, calc(var(--vw, 1vw) * 4), 40px);
+}
+
+/* vsebina desnega stolpca je na sredini stolpca (kot obrazec na levi),
+   zato je postavitev uravnotežena pri vsakem zoomu */
+.drobtinice,
+.desno-vsebina,
+.desno-noga {
+    width: 100%;
+    max-width: var(--desno-sirina);
+    margin-left: auto;
+    margin-right: auto;
 }
 
 .drobtinice {
@@ -321,7 +376,7 @@ form {
     padding: 40px 0;
 }
 
-
+/* ---------- Slogan ---------- */
 .slogan-velik {
     max-width: 480px;
 }
@@ -338,7 +393,7 @@ form {
 .slogan-naslov {
     font-family: var(--font-heading);
     font-weight: 600;
-    font-size: 72px;
+    font-size: clamp(40px, calc(var(--vw, 1vw) * 5.5), 76px);
     line-height: 1;
     letter-spacing: -0.025em;
     color: var(--ink);
@@ -401,12 +456,13 @@ form {
     color: var(--siva);
 }
 
-
+/* ================= NOGA ================= */
 .footer {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 16px 40px;
+    gap: 12px;
+    padding: 16px clamp(16px, calc(var(--vw, 1vw) * 4), 40px);
     border-top: 1px solid var(--crta);
     font-size: 13px;
     color: var(--siva);
@@ -414,7 +470,8 @@ form {
 
 .footer-povezave {
     display: flex;
-    gap: 24px;
+    flex-wrap: wrap;
+    gap: 8px 24px;
 }
 
 .footer-povezave a {
@@ -426,42 +483,173 @@ form {
     color: var(--ink);
 }
 
-@media (max-width: 1100px) {
-    .slogan-naslov {
-        font-size: 56px;
+/* ================= PRILAGAJANJE ZASLONU ================= */
+
+/* Zelo veliki zasloni – vsebina ne raste v neskončnost */
+:where(.od-1600) {
+    .prijavni-del {
+        max-width: 460px;
+    }
+
+    .desno {
+        --desno-sirina: 560px;
+    }
+
+    .slogan-velik {
+        max-width: 560px;
     }
 }
 
-@media (max-width: 900px) {
+/* Manjši prenosniki */
+:where(.do-1100) {
+    .spodnji-del {
+        grid-template-columns: 1.1fr 0.9fr;   /* obrazcu več prostora */
+    }
+
+    .lastnosti {
+        grid-template-columns: 1fr;
+        gap: 14px;
+    }
+
+    .lastnosti li {
+        flex-direction: row;
+        align-items: baseline;
+        gap: 12px;
+    }
+
+    .lastnosti p br {
+        display: none;
+    }
+}
+
+/* Tablica: en stolpec, slogan se pokaže pod obrazcem */
+:where(.do-900) {
     .spodnji-del {
         grid-template-columns: 1fr;
     }
 
+    .prijavni-del {
+        max-width: 520px;
+    }
+
+    .desno-vsebina {
+        padding: 24px 0;
+    }
+
     .desno {
-        display: none;     
+        --desno-sirina: 520px;
+    }
+
+    .slogan-velik {
+        max-width: 520px;
+    }
+
+    .lastnosti {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .lastnosti li {
+        flex-direction: column;
+        gap: 6px;
     }
 }
 
-@media (max-width: 500px) {
-    .header,
-    .footer {
-        padding: 12px 16px;
-    }
-
+/* Telefon */
+:where(.do-560) {
     .header-desno p {
         display: none;
     }
 
-    .levo {
-        padding: 28px 20px;
+    .gumb-registracija {
+        padding: 7px 12px;
+        font-size: 13px;
     }
 
-    .naslov {
-        font-size: 42px;
+    .nazaj {
+        margin-bottom: 20px;
+    }
+
+    .podnaslov {
+        font-size: 15px;
+        margin-bottom: 22px;
+    }
+
+    /* 16px prepreči samodejno povečavo na iPhonu ob kliku v polje */
+    .polje input,
+    .polje select,
+    .polje textarea {
+        font-size: 16px;
+    }
+
+    .gumb-glavni,
+    .gumb-drugi {
+        padding: 14px;          /* večja tarča za prst */
+    }
+
+    .slogan-opis {
+        font-size: 15px;
+        padding-bottom: 24px;
+        margin-bottom: 20px;
+    }
+
+    .lastnosti {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .lastnosti li {
+        flex-direction: row;
+        align-items: baseline;
+        gap: 12px;
+    }
+
+    .desno-noga {
+        display: none;
     }
 
     .footer {
         flex-direction: column;
+        text-align: center;
+    }
+
+    .footer-povezave {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 8px 20px;
+    }
+}
+
+/* Nizek zaslon (močno povečan zoom ali telefon, obrnjen vodoravno) */
+:where(.nizko) {
+    .all-content {
+        min-height: 0;
+    }
+
+    .desno-vsebina {
+        padding: 16px 0;
+    }
+}
+
+/* Zelo ozki telefoni */
+:where(.do-360) {
+    .logo {
+        font-size: 19px;
+    }
+
+    .header-desno {
         gap: 8px;
+    }
+
+    .naslov {
+        font-size: 32px;
+    }
+
+    .slogan-naslov {
+        font-size: 36px;
+    }
+
+    .polje-vrstica {
+        flex-direction: column;
+        gap: 4px;
     }
 }

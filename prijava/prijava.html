@@ -9,6 +9,7 @@
     <link
         href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400;1,9..144,600&family=DM+Sans:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap"
         rel="stylesheet">
+    <script src="../skupno/fiksni-zoom.js"></script>
     <link rel="stylesheet" href="prijava.css">
     <title>Prijava – rob.</title>
 </head>
@@ -67,6 +68,10 @@
 
                         <button type="submit" class="gumb-glavni">Prijava</button>
 
+                        <div class="ali"><span>ali</span></div>
+
+                        <button type="button" class="gumb-drugi">Prijava s šolskim računom</button>
+                    </form>
 
                     <p class="registracija-spodaj">
                         Še nimaš računa? <a href="registracija.html">Registriraj se</a>
@@ -75,6 +80,7 @@
                 </div>
             </section>
 
+            <!-- DESNO: SLOGAN -->
             <aside class="desno">
                 <p class="drobtinice">rob &nbsp;/&nbsp; prijava</p>
 
@@ -84,7 +90,7 @@
 
                         <h2 class="slogan-naslov">
                             Od dijaka<br>
-                            <em>do junaka.</em>
+                            <em>do dijaka.</em>
                         </h2>
 
                         <p class="slogan-opis">
@@ -96,15 +102,15 @@
                         <ul class="lastnosti">
                             <li>
                                 <span class="lastnost-stevilka">01</span>
-                                <p>Po predmetih<br><span>in letnikih</span></p>
+                                <p>Po predmetih <br><span>in letnikih</span></p>
                             </li>
                             <li>
                                 <span class="lastnost-stevilka">02</span>
-                                <p>Deli svoje<br><span>zapiske</span></p>
+                                <p>Deli svoje <br><span>zapiske</span></p>
                             </li>
                             <li>
                                 <span class="lastnost-stevilka">03</span>
-                                <p>Vedno<br><span>brezplačno</span></p>
+                                <p>Vedno <br><span>brezplačno</span></p>
                             </li>
                         </ul>
                     </div>
@@ -115,19 +121,20 @@
 
         </main>
 
-
+        <!-- NOGA -->
         <footer class="footer">
             <p>Izmenjava učnih gradiv med dijaki.</p>
             <nav class="footer-povezave">
                 <a href="kontakt.html">Kontakt</a>
-                <a href="pogoji-uporabe.html">Pogoji uporabe</a>
-                <a href="politika-zasebnosti.html">Politika zasebnosti</a>
+                <a href="">Pogoji uporabe</a>
+                <a href="">Politika zasebnosti</a>
             </nav>
         </footer>
 
     </div>
 
     <script>
+        // Pokaži / skrij geslo
         document.querySelectorAll('.pokazi').forEach(gumb => {
             gumb.addEventListener('click', () => {
                 const polje = document.getElementById(gumb.dataset.za);

@@ -5,7 +5,7 @@
 /* Dve polji v eni vrsti */
 .dva-polja {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr));
     gap: 14px;
 }
 
@@ -101,13 +101,58 @@
     line-height: 1.2;
     color: var(--ink);
     text-decoration: none;
+    overflow-wrap: anywhere;   /* dolg e-naslov se prelomi */
 }
 
 .kontakti a:hover {
     color: var(--rdeca);
 }
 
-@media (max-width: 500px) {
+/* Manjši prenosniki: kontakti eden pod drugim (kot .lastnosti) */
+:where(.do-1100) {
+    .kontakti {
+        grid-template-columns: 1fr;
+        gap: 14px;
+    }
+
+    .kontakti li {
+        flex-direction: row;
+        align-items: baseline;
+        gap: 12px;
+    }
+
+    .kontakti .lastnost-stevilka {
+        min-width: 80px;
+    }
+}
+
+/* Tablica: spet trije stolpci pod obrazcem */
+:where(.do-900) {
+    .kontakti {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .kontakti li {
+        flex-direction: column;
+        gap: 6px;
+    }
+}
+
+/* Telefon */
+:where(.do-560) {
+    .kontakti {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .kontakti li {
+        flex-direction: row;
+        align-items: baseline;
+        gap: 12px;
+    }
+}
+
+:where(.do-500) {
     .dva-polja {
         grid-template-columns: 1fr;
     }

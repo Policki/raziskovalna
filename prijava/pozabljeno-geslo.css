@@ -2,7 +2,6 @@
     display: none;
 }
 
-/* Okvir z obvestilom */
 .obvestilo {
     display: flex;
     align-items: flex-start;
@@ -29,14 +28,13 @@
     color: var(--ink);
 }
 
-/* Gumba eden pod drugim */
 .gumbi {
     display: flex;
     flex-direction: column;
     gap: 12px;
 }
 
-/* Povezava, ki izgleda kot gumb */
+
 .gumb-povezava {
     display: block;
     text-align: center;

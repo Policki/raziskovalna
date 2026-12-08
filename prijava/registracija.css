@@ -42,7 +42,7 @@
     text-decoration: underline;
 }
 
-/* Napaka pri geslih */
+
 .napaka {
     display: none;
     font-size: 12px;
@@ -57,8 +57,7 @@
     border: 1.5px solid var(--rdeca);
 }
 
-/* Telefon: polja eno pod drugim */
-@media (max-width: 500px) {
+:where(.do-500) {
     .dva-polja {
         grid-template-columns: 1fr;
     }
