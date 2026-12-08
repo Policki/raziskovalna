@@ -4,111 +4,334 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Wiki-gradiva – izmenjava učnih gradiv</title>
+  <meta name="description" content="Wiki-gradiva – poišči gradivo za naslednji test ali maturo in deli svoje zapiske z drugimi dijaki." />
+  <script>document.documentElement.classList.add('js');</script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;700&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="index.css" />
+  <script src="index.js" defer></script>
 </head>
 <body>
 
-  <header>
-    <a href="/" class="logo"><span>📖</span>Wiki-gradiva</a>
-    <nav>
+  <header id="glava">
+    <a href="/" class="logo">
+      <svg class="logo-ikona" viewBox="0 0 24 20" aria-hidden="true">
+        <path d="M1 2.5C4.5 1 8.5 1.2 11.3 3.4V19C8.5 17 4.5 16.8 1 18.2Z M12.7 3.4C15.5 1.2 19.5 1 23 2.5V18.2C19.5 16.8 15.5 17 12.7 19Z" />
+      </svg>
+      Wiki-gradiva
+    </a>
+    <nav id="meni" aria-label="Glavni meni">
       <a href="#kako">Kako deluje</a>
       <a href="#gradiva">Gradiva</a>
       <a href="#platforma">O platformi</a>
+      <div class="meni-gumbi">
+        <a href="/prijava" class="btn">Prijava</a>
+        <a href="/registracija" class="btn btn-red">Registracija</a>
+      </div>
     </nav>
     <div class="gumbi">
       <a href="/prijava" class="btn">Prijava</a>
       <a href="/registracija" class="btn btn-red">Registracija</a>
     </div>
+    <button class="meni-gumb" type="button" aria-expanded="false" aria-controls="meni" aria-label="Odpri meni">
+      <span></span><span></span>
+    </button>
   </header>
 
-  <section class="hero">
-    <div>
-      <div class="oznaka mono">Gradiva, da te ne poliva.</div>
-      <h1>Dobri zapiski <em>krožijo.</em></h1>
-      <p>Poišči gradivo za naslednji test ali maturo. Svoje zapiske deli z drugimi dijaki.</p>
-      <div class="gumbi">
-        <a href="#gradiva" class="btn btn-red">Razišči gradiva</a>
-        <a href="/nalozi" class="btn">Deli svoje zapiske</a>
-      </div>
-    </div>
+  <main>
 
-    <div class="predogled">
-      <div class="kartica">
-        <div class="pot mono">Izmenjava radikala / Predogled gradiva</div>
-        <div class="pot mono">Matematika / 3. letnik</div>
-        <h3>Kvadratna funkcija</h3>
-        <div class="graf">
-          <svg viewBox="0 0 150 100">
-            <g stroke="#e6e0cf" stroke-width="1">
-              <path d="M0 25H150M0 50H150M0 75H150M25 0V100M50 0V100M75 0V100M100 0V100M125 0V100"/>
-            </g>
-            <path d="M0 50H150M75 0V100" stroke="#232E28" stroke-width="1"/>
-            <path d="M10 5 Q75 160 140 5" fill="none" stroke="#B5402D" stroke-width="2"/>
-            <circle cx="75" cy="52" r="3" fill="#B5402D"/>
-          </svg>
-          <div>
-            <div class="formula">f(x) = x² − 1</div>
-            <div style="font-size:14px;margin-top:var(--s2)">Teme parabole</div>
-            <div class="mono" style="color:var(--red);font-size:10px">T (0, −1)</div>
+    <section class="hero">
+      <div>
+        <div class="oznaka mono" data-pojavi>Gradiva, da te ne poliva.</div>
+        <h1 data-pojavi>Dobri zapiski <em>krožijo.</em></h1>
+        <p data-pojavi>Poišči gradivo za naslednji test ali maturo. Svoje zapiske deli z drugimi dijaki.</p>
+        <div class="gumbi" data-pojavi>
+          <a href="#gradiva" class="btn btn-red">Razišči gradiva</a>
+          <a href="/nalozi" class="btn">Deli svoje zapiske</a>
+        </div>
+      </div>
+
+      <div class="predogled" data-pojavi>
+        <div class="pot-zunaj mono">Izmenjava radikala <span>/</span> Predogled gradiva</div>
+        <div class="kartica">
+          <div class="pot mono">Matematika <span>/</span> 3. letnik</div>
+          <h3>Kvadratna funkcija</h3>
+          <div class="graf">
+            <svg viewBox="0 0 150 100" aria-label="Graf funkcije f(x) = x² − 1">
+              <g stroke="#e6e0cf" stroke-width="1">
+                <path d="M0 25H150M0 50H150M0 75H150M25 0V100M50 0V100M75 0V100M100 0V100M125 0V100"/>
+              </g>
+              <path d="M0 50H150M75 0V100" stroke="#232E28" stroke-width="1"/>
+              <!-- f(x) = x² − 1, 1 enota = 25 px; teme T(0, −1) -->
+              <path class="parabola" pathLength="1" d="M32.5 2.75 Q75 147.25 117.5 2.75" fill="none" stroke="#B5402D" stroke-width="2"/>
+              <circle class="teme-pika" cx="75" cy="75" r="3" fill="#B5402D"/>
+            </svg>
+            <div>
+              <div class="formula">f(x) = x² − 1</div>
+              <div class="teme">Teme parabole</div>
+              <div class="mono teme-tocka">T (0, −1)</div>
+            </div>
           </div>
+          <div class="noga mono"><span>PDF <span class="locilo">/</span> Stran 1</span><a href="/gradivo/1" class="prenesi">Prenesi <span>↓</span></a></div>
         </div>
-        <div class="noga mono"><span>PDF / Stran 1</span><b>Prenesi ↓</b></div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <section class="polica" id="gradiva">
-    <aside>
-      <div class="oznaka mono">Zbirka gradiv</div>
-      <h2>Na skupni polici</h2>
-      <div class="filtri">
-        <input type="search" placeholder="Poišči naslov ali ključno besedo">
+    <section class="polica" id="gradiva">
+      <div class="oznaka mono" data-pojavi>Zbirka gradiv</div>
+      <div class="naslov-vrsta" data-pojavi>
+        <h2>Na skupni polici</h2>
+        <p class="opis">Zapiski, povzetki in vaje, ki so jih naložili dijaki z različnih šol. Gradiva filtriraš po predmetu, letniku, smeri in šoli, iskalnik pa pregleda tudi ključne besede v vsebini.</p>
+      </div>
+
+      <div class="cipi" role="group" aria-label="Vrsta gradiva" data-pojavi>
+        <button class="cip aktiven" type="button" data-tip="vse" aria-pressed="true">Vse</button>
+        <button class="cip" type="button" data-tip="zapiski" aria-pressed="false">Zapiski</button>
+        <button class="cip" type="button" data-tip="povzetki" aria-pressed="false">Povzetki</button>
+        <button class="cip" type="button" data-tip="stari-testi" aria-pressed="false">Stari testi</button>
+        <button class="cip" type="button" data-tip="vaje" aria-pressed="false">Vaje</button>
+      </div>
+
+      <div class="filtri" data-pojavi>
+        <label class="iskanje">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="6"/><path d="M13 13l5 5"/></svg>
+          <input type="search" id="iskalnik" placeholder="Poišči naslov ali ključno besedo" aria-label="Iskanje gradiv" autocomplete="off">
+        </label>
         <div class="vrsta">
-          <button class="btn">Predmet ⌄</button>
-          <button class="btn">Letnik ⌄</button>
-          <button class="btn">Šola ⌄</button>
+          <select class="izbira" data-filter="predmet" aria-label="Predmet">
+            <option value="">Predmet</option>
+            <option>Matematika</option>
+            <option>Slovenščina</option>
+            <option>Biologija</option>
+            <option>Zgodovina</option>
+            <option>Fizika</option>
+            <option>Kemija</option>
+          </select>
+          <select class="izbira" data-filter="letnik" aria-label="Letnik">
+            <option value="">Letnik</option>
+            <option value="1">1. letnik</option>
+            <option value="2">2. letnik</option>
+            <option value="3">3. letnik</option>
+            <option value="4">4. letnik</option>
+          </select>
+          <select class="izbira" data-filter="smer" aria-label="Smer">
+            <option value="">Smer</option>
+            <option value="gimnazija">Gimnazija</option>
+            <option value="strokovna">Strokovna šola</option>
+          </select>
+          <select class="izbira" data-filter="sola" aria-label="Šola">
+            <option value="">Šola</option>
+            <option>Gimnazija Center</option>
+            <option>Gimnazija Sever</option>
+            <option>Tehniška šola</option>
+          </select>
         </div>
       </div>
-    </aside>
 
-    <ul class="gradiva">
-      <li><a href="/gradivo/1" class="gradivo">
-        <span class="ikona i-yellow">f</span>
-        <span class="naslov">Zbirka formul</span>
-        <span class="predmet">Matematika</span>
-        <span class="letnik">3. letnik</span>
-        <span class="tip mono">PDF</span>
-        <span class="puscica">↗</span>
-      </a></li>
-      <li><a href="/gradivo/2" class="gradivo">
-        <span class="ikona i-pink">Aa</span>
-        <span class="naslov">Književna obdobja</span>
-        <span class="predmet">Slovenščina</span>
-        <span class="letnik">2. letnik</span>
-        <span class="tip mono">PDF</span>
-        <span class="puscica">↗</span>
-      </a></li>
-      <li><a href="/gradivo/3" class="gradivo">
-        <span class="ikona i-sage">β</span>
-        <span class="naslov">Zapiski za maturo</span>
-        <span class="predmet">Biologija</span>
-        <span class="letnik">4. letnik</span>
-        <span class="tip mono">PDF</span>
-        <span class="puscica">↗</span>
-      </a></li>
-      <li><a href="/gradivo/4" class="gradivo">
-        <span class="ikona i-line">§</span>
-        <span class="naslov">Prva svetovna vojna</span>
-        <span class="predmet">Zgodovina</span>
-        <span class="letnik">3. letnik</span>
-        <span class="tip mono">PPTX</span>
-        <span class="puscica">↗</span>
-      </a></li>
-    </ul>
-  </section>
+      <div class="stanje">
+        <span class="mono" id="stevec">8 gradiv</span>
+        <button class="btn btn-ghost" type="button" id="pocisti" hidden>Počisti filtre ×</button>
+      </div>
+
+      <ul class="gradiva" id="seznam" data-zaporedje>
+        <li data-predmet="Matematika" data-letnik="3" data-tip="zapiski" data-smer="gimnazija" data-sola="Gimnazija Center" data-pojavi><a href="/gradivo/1" class="gradivo">
+          <span class="ikona i-yellow">f</span>
+          <span class="naslov">Zbirka formul</span>
+          <span class="predmet">Matematika</span>
+          <span class="letnik">3. letnik</span>
+          <span class="tip mono">PDF</span>
+          <span class="puscica">↗</span>
+        </a></li>
+        <li data-predmet="Slovenščina" data-letnik="2" data-tip="povzetki" data-smer="gimnazija" data-sola="Gimnazija Sever" data-pojavi><a href="/gradivo/2" class="gradivo">
+          <span class="ikona i-pink">Aa</span>
+          <span class="naslov">Književna obdobja</span>
+          <span class="predmet">Slovenščina</span>
+          <span class="letnik">2. letnik</span>
+          <span class="tip mono">PDF</span>
+          <span class="puscica">↗</span>
+        </a></li>
+        <li data-predmet="Biologija" data-letnik="4" data-tip="zapiski" data-smer="gimnazija" data-sola="Gimnazija Center" data-pojavi><a href="/gradivo/3" class="gradivo">
+          <span class="ikona i-sage">β</span>
+          <span class="naslov">Zapiski za maturo</span>
+          <span class="predmet">Biologija</span>
+          <span class="letnik">4. letnik</span>
+          <span class="tip mono">PDF</span>
+          <span class="puscica">↗</span>
+        </a></li>
+        <li data-predmet="Zgodovina" data-letnik="3" data-tip="povzetki" data-smer="strokovna" data-sola="Tehniška šola" data-pojavi><a href="/gradivo/4" class="gradivo">
+          <span class="ikona i-line">§</span>
+          <span class="naslov">Prva svetovna vojna</span>
+          <span class="predmet">Zgodovina</span>
+          <span class="letnik">3. letnik</span>
+          <span class="tip mono">PPTX</span>
+          <span class="puscica">↗</span>
+        </a></li>
+        <li data-predmet="Fizika" data-letnik="1" data-tip="zapiski" data-smer="strokovna" data-sola="Tehniška šola" data-pojavi><a href="/gradivo/5" class="gradivo">
+          <span class="ikona i-pink">F</span>
+          <span class="naslov">Newtonovi zakoni</span>
+          <span class="predmet">Fizika</span>
+          <span class="letnik">1. letnik</span>
+          <span class="tip mono">PDF</span>
+          <span class="puscica">↗</span>
+        </a></li>
+        <li data-predmet="Kemija" data-letnik="2" data-tip="povzetki" data-smer="gimnazija" data-sola="Gimnazija Sever" data-pojavi><a href="/gradivo/6" class="gradivo">
+          <span class="ikona i-sage">C</span>
+          <span class="naslov">Organska kemija – povzetek</span>
+          <span class="predmet">Kemija</span>
+          <span class="letnik">2. letnik</span>
+          <span class="tip mono">PDF</span>
+          <span class="puscica">↗</span>
+        </a></li>
+        <li data-predmet="Matematika" data-letnik="4" data-tip="vaje" data-smer="gimnazija" data-sola="Gimnazija Center" data-pojavi><a href="/gradivo/7" class="gradivo">
+          <span class="ikona i-yellow">∫</span>
+          <span class="naslov">Vaje iz odvodov</span>
+          <span class="predmet">Matematika</span>
+          <span class="letnik">4. letnik</span>
+          <span class="tip mono">PDF</span>
+          <span class="puscica">↗</span>
+        </a></li>
+        <li data-predmet="Matematika" data-letnik="3" data-tip="stari-testi" data-smer="strokovna" data-sola="Tehniška šola" data-pojavi><a href="/gradivo/8" class="gradivo">
+          <span class="ikona i-line">x²</span>
+          <span class="naslov">Stari test – kvadratna funkcija</span>
+          <span class="predmet">Matematika</span>
+          <span class="letnik">3. letnik</span>
+          <span class="tip mono">PDF</span>
+          <span class="puscica">↗</span>
+        </a></li>
+      </ul>
+
+      <p class="ni-zadetkov" id="prazno" hidden>Ni zadetkov. Poskusi z drugo besedo ali počisti filtre.</p>
+
+      <div class="vec" data-pojavi>
+        <a href="/gradiva" class="btn">Prikaži vsa gradiva</a>
+        <span class="mono">Gradiva nalagajo dijaki · vsako je pred objavo pregledano</span>
+      </div>
+    </section>
+
+    <section class="kako" id="kako">
+      <div class="oznaka mono" data-pojavi>Kako deluje</div>
+      <div class="naslov-vrsta" data-pojavi>
+        <h2>Od iskanja do učenja</h2>
+        <p class="opis">Do pravega gradiva prideš v treh korakih. Ko ga imaš, ti pomagamo še pri tem, da veš, ali je snov pravilna in kako se je lotiti.</p>
+      </div>
+      <ol class="koraki" data-zaporedje>
+        <li data-pojavi>
+          <span class="st mono">01</span>
+          <div>
+            <h3>Poišči svoj predmet.</h3>
+            <p>Izberi predmet, letnik ali šolo. Iskalnik pregleda naslove in ključne besede, zato hitro najdeš snov za naslednji test.</p>
+          </div>
+        </li>
+        <li data-pojavi>
+          <span class="st mono">02</span>
+          <div>
+            <h3>Odpri gradivo.</h3>
+            <p>Prelistaj zapiske in jih prenesi. Predogled pokaže prve strani, da veš, kaj dobiš, še preden gradivo preneseš.</p>
+          </div>
+        </li>
+        <li data-pojavi>
+          <span class="st mono">03</span>
+          <div>
+            <h3>Deli svoje zapiske.</h3>
+            <p>Naloži gradivo in dodaj naslov. Označi predmet, letnik in smer, da ga drugi najdejo po istih filtrih.</p>
+          </div>
+        </li>
+      </ol>
+
+      <div class="dodatno" data-zaporedje>
+        <article class="kos" data-pojavi>
+          <div class="oznaka mono">AI pregled</div>
+          <h3>Preden gradivo pride na polico</h3>
+          <p>Umetna inteligenca prebere naloženo gradivo, ga primerja s snovjo iz učnega načrta in označi mesta, kjer je morda napaka. Gradivo dobi oznako, da je pregledano, dijaki pa lahko napako prijavijo tudi sami.</p>
+          <ul class="pregled" data-zaporedje>
+            <li class="ok" data-pojavi><span>✓</span>Snov se ujema z učnim načrtom</li>
+            <li class="ok" data-pojavi><span>✓</span>Besedilo je berljivo in popolno</li>
+            <li class="pozor" data-pojavi><span>!</span>Str. 2: preveri predznak v formuli</li>
+          </ul>
+        </article>
+
+        <article class="kos" data-pojavi>
+          <div class="oznaka mono">Učni načrt</div>
+          <h3>Učenje po tvoji meri</h3>
+          <p>Preden začneš, odgovoriš na nekaj vprašanj: kdaj pišeš test, katera poglavja pridejo in kako dobro jih že znaš. Na podlagi odgovorov dobiš načrt po dnevih z gradivi s police.</p>
+          <ul class="nacrt" data-zaporedje>
+            <li data-pojavi><span class="dan mono">Pon</span><b>Kvadratna funkcija</b><span>ponovi teorijo</span></li>
+            <li data-pojavi><span class="dan mono">Tor</span><b>Teme in ničle</b><span>10 nalog</span></li>
+            <li data-pojavi><span class="dan mono">Sre</span><b>Mešane naloge</b><span>stari test</span></li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section class="platforma" id="platforma">
+      <div data-pojavi>
+        <div class="oznaka mono">O platformi</div>
+        <h2>Od dijaka <em>do dijaka.</em></h2>
+      </div>
+      <div data-pojavi>
+        <p class="uvod">Tvoja razlaga lahko nekomu pomaga ravno tam, kjer se mu je zataknilo.</p>
+        <ul class="prednosti">
+          <li>Zapiski iz različnih šol na enem mestu.</li>
+          <li>Po predmetih do snovi za ponavljanje.</li>
+          <li>Ko si zapiske delimo, so dostopni več dijakom.</li>
+          <li>AI pregled gradiv pred objavo.</li>
+          <li>Učni načrt, prilagojen tvojemu testu.</li>
+        </ul>
+      </div>
+
+      <div class="stebri" data-zaporedje>
+        <div data-pojavi>
+          <span class="st mono">A</span>
+          <h3>Od dijakov, za dijake</h3>
+          <p>Gradiva nalagajo dijaki, ki so snov pravkar predelali, zato so razlage napisane tako, kot jo razume vrstnik.</p>
+        </div>
+        <div data-pojavi>
+          <span class="st mono">B</span>
+          <h3>Preverjena kakovost</h3>
+          <p>Vsako gradivo pregleda AI, dijaki pa ga lahko ocenijo in prijavijo napako. Tako se dobra gradiva dvignejo na vrh.</p>
+        </div>
+        <div data-pojavi>
+          <span class="st mono">C</span>
+          <h3>Pošteno in varno</h3>
+          <p>Nalagaj samo svoje zapiske in gradiva, ki jih je dovoljeno deliti. Zbiramo le podatke, ki so nujni za delovanje strani.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta">
+      <h2 data-pojavi>Naslednji test bo malo lažji.</h2>
+      <div class="gumbi" data-pojavi>
+        <a href="/nalozi" class="btn btn-ghost">Deli svoje zapiske</a>
+        <a href="#gradiva" class="btn btn-red">Razišči gradiva</a>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="noga-zgoraj">
+      <div>
+        <a href="/" class="logo">
+          <svg class="logo-ikona" viewBox="0 0 24 20" aria-hidden="true">
+            <path d="M1 2.5C4.5 1 8.5 1.2 11.3 3.4V19C8.5 17 4.5 16.8 1 18.2Z M12.7 3.4C15.5 1.2 19.5 1 23 2.5V18.2C19.5 16.8 15.5 17 12.7 19Z" />
+          </svg>
+          Wiki-gradiva
+        </a>
+        <p>Izmenjava učnih gradiv med dijaki.</p>
+      </div>
+      <nav class="noga-nav" aria-label="Noga">
+        <a href="#kako">Kako deluje</a>
+        <a href="#gradiva">Gradiva</a>
+        <a href="#platforma">O platformi</a>
+      </nav>
+    </div>
+    <div class="noga-spodaj">
+      <a href="/kontakt">Kontakt</a>
+      <a href="/pogoji-uporabe">Pogoji uporabe</a>
+      <a href="/zasebnost">Politika zasebnosti</a>
+    </div>
+  </footer>
 
 </body>
 </html>
