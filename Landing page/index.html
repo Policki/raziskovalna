@@ -41,6 +41,7 @@
 
   <main>
 
+    <!-- ================= HERO ================= -->
     <section class="hero">
       <div>
         <div class="oznaka mono" data-pojavi>Gradiva, da te ne poliva.</div>
@@ -78,6 +79,7 @@
       </div>
     </section>
 
+    <!-- ================= GRADIVA ================= -->
     <section class="polica" id="gradiva">
       <div class="oznaka mono" data-pojavi>Zbirka gradiv</div>
       <div class="naslov-vrsta" data-pojavi>
@@ -85,57 +87,72 @@
         <p class="opis">Zapiski, povzetki in vaje, ki so jih naložili dijaki z različnih šol. Gradiva filtriraš po predmetu, letniku, smeri in šoli, iskalnik pa pregleda tudi ključne besede v vsebini.</p>
       </div>
 
-      <div class="cipi" role="group" aria-label="Vrsta gradiva" data-pojavi>
-        <button class="cip aktiven" type="button" data-tip="vse" aria-pressed="true">Vse</button>
-        <button class="cip" type="button" data-tip="zapiski" aria-pressed="false">Zapiski</button>
-        <button class="cip" type="button" data-tip="povzetki" aria-pressed="false">Povzetki</button>
-        <button class="cip" type="button" data-tip="stari-testi" aria-pressed="false">Stari testi</button>
-        <button class="cip" type="button" data-tip="vaje" aria-pressed="false">Vaje</button>
-      </div>
+      <div class="koraki-filtra" data-pojavi>
+        <div class="polje" id="polje-sola">
+          <label class="polje-oznaka" for="vnos-sola"><span class="mono">01</span> Šola</label>
+          <div class="kombo">
+            <input id="vnos-sola" type="text" role="combobox" autocomplete="off" spellcheck="false"
+                   aria-autocomplete="list" aria-expanded="false" aria-controls="seznam-sola"
+                   placeholder="Začni tipkati ime šole …">
+            <button class="kombo-brisi" type="button" aria-label="Počisti šolo" hidden>×</button>
+            <ul class="kombo-seznam" id="seznam-sola" role="listbox" hidden></ul>
+          </div>
+          <p class="polje-namig">Vtipkaj nekaj črk, npr. »ŠC Celje« ali »Vič« – Tab dokonča ime</p>
+        </div>
 
-      <div class="filtri" data-pojavi>
-        <label class="iskanje">
-          <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="6"/><path d="M13 13l5 5"/></svg>
-          <input type="search" id="iskalnik" placeholder="Poišči naslov ali ključno besedo" aria-label="Iskanje gradiv" autocomplete="off">
-        </label>
-        <div class="vrsta">
-          <select class="izbira" data-filter="predmet" aria-label="Predmet">
-            <option value="">Predmet</option>
-            <option>Matematika</option>
-            <option>Slovenščina</option>
-            <option>Biologija</option>
-            <option>Zgodovina</option>
-            <option>Fizika</option>
-            <option>Kemija</option>
+        <div class="polje" id="polje-smer">
+          <label class="polje-oznaka" for="vnos-smer"><span class="mono">02</span> Smer izobraževanja</label>
+          <div class="kombo">
+            <input id="vnos-smer" type="text" role="combobox" autocomplete="off" spellcheck="false"
+                   aria-autocomplete="list" aria-expanded="false" aria-controls="seznam-smer"
+                   placeholder="Najprej izberi šolo" disabled>
+            <button class="kombo-brisi" type="button" aria-label="Počisti smer" hidden>×</button>
+            <ul class="kombo-seznam" id="seznam-smer" role="listbox" hidden></ul>
+          </div>
+          <p class="polje-namig">Šole imajo različne programe</p>
+        </div>
+
+        <div class="polje">
+          <label class="polje-oznaka" for="izbira-predmet"><span class="mono">03</span> Predmet</label>
+          <select class="izbira" id="izbira-predmet" disabled>
+            <option value="">Najprej izberi smer</option>
           </select>
-          <select class="izbira" data-filter="letnik" aria-label="Letnik">
-            <option value="">Letnik</option>
+          <p class="polje-namig">Predmeti iz učnega načrta smeri</p>
+        </div>
+
+        <div class="polje polje-ozko">
+          <label class="polje-oznaka" for="izbira-letnik"><span class="mono">04</span> Letnik</label>
+          <select class="izbira" id="izbira-letnik">
+            <option value="">Vsi</option>
             <option value="1">1. letnik</option>
             <option value="2">2. letnik</option>
             <option value="3">3. letnik</option>
             <option value="4">4. letnik</option>
           </select>
-          <select class="izbira" data-filter="smer" aria-label="Smer">
-            <option value="">Smer</option>
-            <option value="gimnazija">Gimnazija</option>
-            <option value="strokovna">Strokovna šola</option>
-          </select>
-          <select class="izbira" data-filter="sola" aria-label="Šola">
-            <option value="">Šola</option>
-            <option>Gimnazija Center</option>
-            <option>Gimnazija Sever</option>
-            <option>Tehniška šola</option>
-          </select>
         </div>
       </div>
 
+      <div class="filtri" data-pojavi>
+        <div class="cipi" role="group" aria-label="Vrsta gradiva">
+          <button class="cip aktiven" type="button" data-tip="vse" aria-pressed="true">Vse</button>
+          <button class="cip" type="button" data-tip="zapiski" aria-pressed="false">Zapiski</button>
+          <button class="cip" type="button" data-tip="povzetki" aria-pressed="false">Povzetki</button>
+          <button class="cip" type="button" data-tip="stari-testi" aria-pressed="false">Stari testi</button>
+          <button class="cip" type="button" data-tip="vaje" aria-pressed="false">Vaje</button>
+        </div>
+        <label class="iskanje">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="6"/><path d="M13 13l5 5"/></svg>
+          <input type="search" id="iskalnik" placeholder="Poišči naslov ali ključno besedo" aria-label="Iskanje gradiv" autocomplete="off">
+        </label>
+      </div>
+
       <div class="stanje">
-        <span class="mono" id="stevec">8 gradiv</span>
+        <span class="mono" id="stevec">9 gradiv</span>
         <button class="btn btn-ghost" type="button" id="pocisti" hidden>Počisti filtre ×</button>
       </div>
 
       <ul class="gradiva" id="seznam" data-zaporedje>
-        <li data-predmet="Matematika" data-letnik="3" data-tip="zapiski" data-smer="gimnazija" data-sola="Gimnazija Center" data-pojavi><a href="/gradivo/1" class="gradivo">
+        <li data-sola="Gimnazija Bežigrad" data-smer="Splošna gimnazija" data-predmet="Matematika" data-letnik="3" data-tip="zapiski" data-pojavi><a href="/gradivo/1" class="gradivo">
           <span class="ikona i-yellow">f</span>
           <span class="naslov">Zbirka formul</span>
           <span class="predmet">Matematika</span>
@@ -143,7 +160,7 @@
           <span class="tip mono">PDF</span>
           <span class="puscica">↗</span>
         </a></li>
-        <li data-predmet="Slovenščina" data-letnik="2" data-tip="povzetki" data-smer="gimnazija" data-sola="Gimnazija Sever" data-pojavi><a href="/gradivo/2" class="gradivo">
+        <li data-sola="Gimnazija Bežigrad" data-smer="Splošna gimnazija" data-predmet="Slovenščina" data-letnik="2" data-tip="povzetki" data-pojavi><a href="/gradivo/2" class="gradivo">
           <span class="ikona i-pink">Aa</span>
           <span class="naslov">Književna obdobja</span>
           <span class="predmet">Slovenščina</span>
@@ -151,7 +168,7 @@
           <span class="tip mono">PDF</span>
           <span class="puscica">↗</span>
         </a></li>
-        <li data-predmet="Biologija" data-letnik="4" data-tip="zapiski" data-smer="gimnazija" data-sola="Gimnazija Center" data-pojavi><a href="/gradivo/3" class="gradivo">
+        <li data-sola="Gimnazija Bežigrad" data-smer="Splošna gimnazija" data-predmet="Biologija" data-letnik="4" data-tip="zapiski" data-pojavi><a href="/gradivo/3" class="gradivo">
           <span class="ikona i-sage">β</span>
           <span class="naslov">Zapiski za maturo</span>
           <span class="predmet">Biologija</span>
@@ -159,7 +176,7 @@
           <span class="tip mono">PDF</span>
           <span class="puscica">↗</span>
         </a></li>
-        <li data-predmet="Zgodovina" data-letnik="3" data-tip="povzetki" data-smer="strokovna" data-sola="Tehniška šola" data-pojavi><a href="/gradivo/4" class="gradivo">
+        <li data-sola="Ekonomska šola Ljubljana" data-smer="Ekonomski tehnik" data-predmet="Zgodovina" data-letnik="3" data-tip="povzetki" data-pojavi><a href="/gradivo/4" class="gradivo">
           <span class="ikona i-line">§</span>
           <span class="naslov">Prva svetovna vojna</span>
           <span class="predmet">Zgodovina</span>
@@ -167,7 +184,7 @@
           <span class="tip mono">PPTX</span>
           <span class="puscica">↗</span>
         </a></li>
-        <li data-predmet="Fizika" data-letnik="1" data-tip="zapiski" data-smer="strokovna" data-sola="Tehniška šola" data-pojavi><a href="/gradivo/5" class="gradivo">
+        <li data-sola="Šolski center Celje, Srednja šola za kemijo, elektrotehniko in računalništvo" data-smer="Tehnik računalništva" data-predmet="Fizika" data-letnik="1" data-tip="zapiski" data-pojavi><a href="/gradivo/5" class="gradivo">
           <span class="ikona i-pink">F</span>
           <span class="naslov">Newtonovi zakoni</span>
           <span class="predmet">Fizika</span>
@@ -175,15 +192,15 @@
           <span class="tip mono">PDF</span>
           <span class="puscica">↗</span>
         </a></li>
-        <li data-predmet="Kemija" data-letnik="2" data-tip="povzetki" data-smer="gimnazija" data-sola="Gimnazija Sever" data-pojavi><a href="/gradivo/6" class="gradivo">
+        <li data-sola="Šolski center Celje, Srednja šola za kemijo, elektrotehniko in računalništvo" data-smer="Kemijski tehnik" data-predmet="Organska kemija" data-letnik="2" data-tip="povzetki" data-pojavi><a href="/gradivo/6" class="gradivo">
           <span class="ikona i-sage">C</span>
           <span class="naslov">Organska kemija – povzetek</span>
-          <span class="predmet">Kemija</span>
+          <span class="predmet">Organska kemija</span>
           <span class="letnik">2. letnik</span>
           <span class="tip mono">PDF</span>
           <span class="puscica">↗</span>
         </a></li>
-        <li data-predmet="Matematika" data-letnik="4" data-tip="vaje" data-smer="gimnazija" data-sola="Gimnazija Center" data-pojavi><a href="/gradivo/7" class="gradivo">
+        <li data-sola="Gimnazija Bežigrad" data-smer="Splošna gimnazija" data-predmet="Matematika" data-letnik="4" data-tip="vaje" data-pojavi><a href="/gradivo/7" class="gradivo">
           <span class="ikona i-yellow">∫</span>
           <span class="naslov">Vaje iz odvodov</span>
           <span class="predmet">Matematika</span>
@@ -191,7 +208,7 @@
           <span class="tip mono">PDF</span>
           <span class="puscica">↗</span>
         </a></li>
-        <li data-predmet="Matematika" data-letnik="3" data-tip="stari-testi" data-smer="strokovna" data-sola="Tehniška šola" data-pojavi><a href="/gradivo/8" class="gradivo">
+        <li data-sola="Ekonomska šola Ljubljana" data-smer="Ekonomski tehnik" data-predmet="Matematika" data-letnik="3" data-tip="stari-testi" data-pojavi><a href="/gradivo/8" class="gradivo">
           <span class="ikona i-line">x²</span>
           <span class="naslov">Stari test – kvadratna funkcija</span>
           <span class="predmet">Matematika</span>
@@ -199,9 +216,20 @@
           <span class="tip mono">PDF</span>
           <span class="puscica">↗</span>
         </a></li>
+        <li data-sola="Šolski center Celje, Srednja šola za kemijo, elektrotehniko in računalništvo" data-smer="Tehnik računalništva" data-predmet="Programiranje" data-letnik="2" data-tip="zapiski" data-pojavi><a href="/gradivo/9" class="gradivo">
+          <span class="ikona i-yellow">{ }</span>
+          <span class="naslov">Osnove programiranja v Pythonu</span>
+          <span class="predmet">Programiranje</span>
+          <span class="letnik">2. letnik</span>
+          <span class="tip mono">PDF</span>
+          <span class="puscica">↗</span>
+        </a></li>
       </ul>
 
-      <p class="ni-zadetkov" id="prazno" hidden>Ni zadetkov. Poskusi z drugo besedo ali počisti filtre.</p>
+      <div class="ni-zadetkov" id="prazno" hidden>
+        <p id="prazno-besedilo">Ni zadetkov. Poskusi z drugo besedo ali počisti filtre.</p>
+        <a href="/nalozi" class="btn btn-red" id="prazno-nalozi" hidden>Deli svoje zapiske</a>
+      </div>
 
       <div class="vec" data-pojavi>
         <a href="/gradiva" class="btn">Prikaži vsa gradiva</a>
@@ -209,6 +237,7 @@
       </div>
     </section>
 
+    <!-- ================= KAKO DELUJE ================= -->
     <section class="kako" id="kako">
       <div class="oznaka mono" data-pojavi>Kako deluje</div>
       <div class="naslov-vrsta" data-pojavi>
@@ -264,6 +293,7 @@
       </div>
     </section>
 
+    <!-- ================= O PLATFORMI ================= -->
     <section class="platforma" id="platforma">
       <div data-pojavi>
         <div class="oznaka mono">O platformi</div>
@@ -299,6 +329,7 @@
       </div>
     </section>
 
+    <!-- ================= CTA ================= -->
     <section class="cta">
       <h2 data-pojavi>Naslednji test bo malo lažji.</h2>
       <div class="gumbi" data-pojavi>
