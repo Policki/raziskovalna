@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="sl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400;1,9..144,600&family=DM+Sans:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="prijava.css">
+    <link rel="stylesheet" href="kontakt.css">
+    <title>Kontakt – rob.</title>
+</head>
+
+<body>
+    <div class="all-content">
+
+        <!-- GLAVA -->
+        <header class="header">
+            <a href="index.html" class="logo">
+                <svg class="logo-ikona" viewBox="0 0 24 20" aria-hidden="true">
+                    <path d="M1 2h8a3 3 0 0 1 3 3v14a2.5 2.5 0 0 0-2.5-2.5H1z" />
+                    <path d="M23 2h-8a3 3 0 0 0-3 3v14a2.5 2.5 0 0 1 2.5-2.5H23z" />
+                </svg>
+                rob.
+            </a>
+        </header>
+
+        <main class="spodnji-del">
+
+            <!-- LEVO: OBRAZEC -->
+            <section class="levo">
+                <div class="prijavni-del">
+
+                    <a href="index.html" class="nazaj">← Nazaj na začetno stran</a>
+
+                    <!-- KORAK 1: obrazec -->
+                    <div id="korak-obrazec">
+                        <p class="oznaka">Kontakt</p>
+                        <h1 class="naslov">Piši nam,<br><em>odgovorimo.</em></h1>
+                        <p class="podnaslov">Imaš vprašanje, predlog ali si našel napako? Sporoči nam in oglasili se bomo čim prej.</p>
+
+                        <form action="" id="obrazec">
+                            <div class="dva-polja">
+                                <div class="polje">
+                                    <label for="ime">Ime in priimek</label>
+                                    <input type="text" id="ime" placeholder="Ana Novak" required>
+                                </div>
+                                <div class="polje">
+                                    <label for="email">E-pošta</label>
+                                    <input type="email" id="email" placeholder="ime.priimek@sola.si" required>
+                                </div>
+                            </div>
+
+                            <div class="polje">
+                                <label for="zadeva">Zadeva</label>
+                                <select id="zadeva" required>
+                                    <option value="" disabled selected>Izberi zadevo</option>
+                                    <option>Splošno vprašanje</option>
+                                    <option>Težava z računom</option>
+                                    <option>Prijava napake</option>
+                                    <option>Neustrezno gradivo</option>
+                                    <option>Predlog za izboljšavo</option>
+                                </select>
+                            </div>
+
+                            <div class="polje">
+                                <div class="polje-vrstica">
+                                    <label for="sporocilo">Sporočilo</label>
+                                    <span class="stevec" id="stevec">0 / 1000</span>
+                                </div>
+                                <textarea id="sporocilo" rows="6" maxlength="1000"
+                                    placeholder="Opiši, kako ti lahko pomagamo …" required></textarea>
+                            </div>
+
+                            <button type="submit" class="gumb-glavni">Pošlji sporočilo</button>
+                        </form>
+                    </div>
+
+                    <!-- KORAK 2: potrditev -->
+                    <div id="korak-poslano" class="skrito">
+                        <p class="oznaka">Sporočilo poslano</p>
+                        <h1 class="naslov">Hvala,<br><em>prejeli smo.</em></h1>
+                        <p class="podnaslov">
+                            Odgovor bomo poslali na <strong id="poslan-naslov"></strong>,
+                            običajno v 1–2 delovnih dneh.
+                        </p>
+
+                        <div class="gumbi">
+                            <a href="index.html" class="gumb-glavni gumb-povezava">Na začetno stran</a>
+                            <button type="button" class="gumb-drugi" id="novo">Pošlji novo sporočilo</button>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- DESNO: KONTAKTNI PODATKI -->
+            <aside class="desno">
+                <p class="drobtinice">rob &nbsp;/&nbsp; kontakt</p>
+
+                <div class="desno-vsebina">
+                    <div class="slogan-velik">
+                        <p class="slogan-oznaka">Smo tukaj zate</p>
+
+                        <h2 class="slogan-naslov">
+                            Od dijaka<br>
+                            <em>do junaka.</em>
+                        </h2>
+
+                        <p class="slogan-opis">
+                            Rob. ustvarjajo dijaki za dijake. Vsako sporočilo preberemo
+                            in z vašimi predlogi stran sproti izboljšujemo.
+                        </p>
+
+                        <ul class="kontakti">
+                            <li>
+                                <span class="lastnost-stevilka">E-pošta</span>
+                                <a href="mailto:info@rob.si">info@rob.si</a>
+                            </li>
+                            <li>
+                                <span class="lastnost-stevilka">Številka</span>
+                                <p>070 434 504</p>
+                            </li>
+                            <li>
+                                <span class="lastnost-stevilka">Odgovor</span>
+                                <p>1-2 delovna dneva</p>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <p class="desno-noga">rob. &nbsp;—&nbsp; tvoj rob v zvezku, samo digitalen.</p>
+            </aside>
+
+        </main>
+
+        <!-- NOGA -->
+        <footer class="footer">
+            <p>Izmenjava učnih gradiv med dijaki.</p>
+            <nav class="footer-povezave">
+                <a href="kontakt.html">Kontakt</a>
+                <a href="">Pogoji uporabe</a>
+                <a href="">Politika zasebnosti</a>
+            </nav>
+        </footer>
+
+    </div>
+
+    <script>
+        const obrazec = document.getElementById('obrazec');
+        const email = document.getElementById('email');
+        const sporocilo = document.getElementById('sporocilo');
+        const stevec = document.getElementById('stevec');
+        const korakObrazec = document.getElementById('korak-obrazec');
+        const korakPoslano = document.getElementById('korak-poslano');
+        const poslanNaslov = document.getElementById('poslan-naslov');
+        const novo = document.getElementById('novo');
+
+        // Števec znakov
+        sporocilo.addEventListener('input', () => {
+            stevec.textContent = `${sporocilo.value.length} / 1000`;
+        });
+
+        // Oddaja -> potrditev
+        obrazec.addEventListener('submit', (e) => {
+            e.preventDefault();   // ko bo backend pripravljen, tukaj pošlji podatke strežniku
+            poslanNaslov.textContent = email.value;
+            korakObrazec.classList.add('skrito');
+            korakPoslano.classList.remove('skrito');
+        });
+
+        // Novo sporočilo -> počisti obrazec
+        novo.addEventListener('click', () => {
+            obrazec.reset();
+            stevec.textContent = '0 / 1000';
+            korakPoslano.classList.add('skrito');
+            korakObrazec.classList.remove('skrito');
+        });
+    </script>
+</body>
+
+</html>

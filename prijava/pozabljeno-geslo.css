@@ -1,0 +1,54 @@
+.skrito {
+    display: none;
+}
+
+/* Okvir z obvestilom */
+.obvestilo {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 14px 16px;
+    margin-bottom: 24px;
+    background: var(--papir);
+    border: 1px solid var(--crta);
+    border-left: 3px solid var(--rdeca);
+    border-radius: 4px;
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--siva);
+}
+
+.obvestilo-ikona {
+    font-size: 18px;
+    line-height: 1;
+    color: var(--rdeca);
+}
+
+.obvestilo strong,
+.podnaslov strong {
+    color: var(--ink);
+}
+
+/* Gumba eden pod drugim */
+.gumbi {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+/* Povezava, ki izgleda kot gumb */
+.gumb-povezava {
+    display: block;
+    text-align: center;
+    text-decoration: none;
+}
+
+.gumb-drugi:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.gumb-drugi:disabled:hover {
+    background: var(--papir);
+    color: var(--ink);
+}
