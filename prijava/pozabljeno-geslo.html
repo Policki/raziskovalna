@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="sl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400;1,9..144,600&family=DM+Sans:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="prijava.css">
+    <link rel="stylesheet" href="pozabljeno-geslo.css">
+    <title>Pozabljeno geslo – rob.</title>
+</head>
+
+<body>
+    <div class="all-content">
+
+        <!-- GLAVA -->
+        <header class="header">
+            <a href="index.html" class="logo">
+                <svg class="logo-ikona" viewBox="0 0 24 20" aria-hidden="true">
+                    <path d="M1 2h8a3 3 0 0 1 3 3v14a2.5 2.5 0 0 0-2.5-2.5H1z" />
+                    <path d="M23 2h-8a3 3 0 0 0-3 3v14a2.5 2.5 0 0 1 2.5-2.5H23z" />
+                </svg>
+                rob.
+            </a>
+            <div class="header-desno">
+                <p>Še nimaš računa?</p>
+                <a href="registracija.html" class="gumb-registracija">Registracija</a>
+            </div>
+        </header>
+
+        <main class="spodnji-del">
+
+            <!-- LEVO -->
+            <section class="levo">
+                <div class="prijavni-del">
+
+                    <a href="prijava.html" class="nazaj">← Nazaj na prijavo</a>
+
+                    <!-- KORAK 1: vnos e-pošte -->
+                    <div id="korak-obrazec">
+                        <p class="oznaka">Pozabljeno geslo</p>
+                        <h1 class="naslov">Se zgodi<br><em>najboljšim.</em></h1>
+                        <p class="podnaslov">Vpiši e-pošto, s katero si se registriral, in poslali ti bomo povezavo za novo geslo.</p>
+
+                        <form action="" id="obrazec">
+                            <div class="polje">
+                                <label for="email">E-pošta</label>
+                                <input type="email" id="email" placeholder="ime.priimek@sola.si" required>
+                            </div>
+
+                            <button type="submit" class="gumb-glavni">Pošlji povezavo</button>
+                        </form>
+
+                        <p class="registracija-spodaj">
+                            Se spomniš gesla? <a href="prijava.html">Prijavi se</a>
+                        </p>
+                    </div>
+
+                    <!-- KORAK 2: potrditev -->
+                    <div id="korak-poslano" class="skrito">
+                        <p class="oznaka">Preveri pošto</p>
+                        <h1 class="naslov">Povezava je<br><em>na poti.</em></h1>
+                        <p class="podnaslov">
+                            Če račun z naslovom <strong id="poslan-naslov"></strong> obstaja,
+                            boš v nekaj minutah prejel e-pošto s povezavo za ponastavitev gesla.
+                        </p>
+
+                        <div class="obvestilo">
+                            <span class="obvestilo-ikona">✉</span>
+                            <p>Povezava velja <strong>30 minut</strong>. Če sporočila ne vidiš, preveri mapo z neželeno pošto.</p>
+                        </div>
+
+                        <div class="gumbi">
+                            <a href="prijava.html" class="gumb-glavni gumb-povezava">Nazaj na prijavo</a>
+                            <button type="button" class="gumb-drugi" id="ponovno">Pošlji ponovno</button>
+                        </div>
+
+                        <p class="registracija-spodaj">
+                            Napačen naslov? <a href="" id="spremeni">Vpiši drugega</a>
+                        </p>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- DESNO: SLOGAN -->
+            <aside class="desno">
+                <p class="drobtinice">rob &nbsp;/&nbsp; pozabljeno geslo</p>
+
+                <div class="desno-vsebina">
+                    <div class="slogan-velik">
+                        <p class="slogan-oznaka">Izmenjava učnih gradiv</p>
+
+                        <h2 class="slogan-naslov">
+                            Od dijaka<br>
+                            <em>do dijaka.</em>
+                        </h2>
+
+                        <p class="slogan-opis">
+                            Zapiski, formule in vaje iz različnih šol na enem mestu –
+                            urejeni po predmetih in letnikih, da se lahko učiš
+                            pametneje, ne dlje.
+                        </p>
+
+                        <ul class="lastnosti">
+                            <li>
+                                <span class="lastnost-stevilka">01</span>
+                                <p>Po predmetih<br><span>in letnikih</span></p>
+                            </li>
+                            <li>
+                                <span class="lastnost-stevilka">02</span>
+                                <p>Deli svoje<br><span>zapiske</span></p>
+                            </li>
+                            <li>
+                                <span class="lastnost-stevilka">03</span>
+                                <p>Vedno<br><span>brezplačno</span></p>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <p class="desno-noga">rob. &nbsp;—&nbsp; tvoj rob v zvezku, samo digitalen.</p>
+            </aside>
+
+        </main>
+
+        <footer class="footer">
+            <p>Izmenjava učnih gradiv med dijaki.</p>
+            <nav class="footer-povezave">
+                <a href="kontakt.html">Kontakt</a>
+                <a href="pogoji-uporabe.html">Pogoji uporabe</a>
+                <a href="politika-zasebnosti.html">Politika zasebnosti</a>
+            </nav>
+        </footer>
+
+    </div>
+
+    <script>
+        const obrazec = document.getElementById('obrazec');
+        const email = document.getElementById('email');
+        const korakObrazec = document.getElementById('korak-obrazec');
+        const korakPoslano = document.getElementById('korak-poslano');
+        const poslanNaslov = document.getElementById('poslan-naslov');
+        const ponovno = document.getElementById('ponovno');
+        const spremeni = document.getElementById('spremeni');
+
+        obrazec.addEventListener('submit', (e) => {
+            e.preventDefault();  
+            poslanNaslov.textContent = email.value;
+            korakObrazec.classList.add('skrito');
+            korakPoslano.classList.remove('skrito');
+        });
+
+        ponovno.addEventListener('click', () => {
+            let sekunde = 30;
+            ponovno.disabled = true;
+            ponovno.textContent = `Poslano · počakaj ${sekunde} s`;
+
+            const odstevanje = setInterval(() => {
+                sekunde--;
+                ponovno.textContent = `Poslano · počakaj ${sekunde} s`;
+                if (sekunde <= 0) {
+                    clearInterval(odstevanje);
+                    ponovno.disabled = false;
+                    ponovno.textContent = 'Pošlji ponovno';
+                }
+            }, 1000);
+        });
+
+       
+        spremeni.addEventListener('click', (e) => {
+            e.preventDefault();
+            korakPoslano.classList.add('skrito');
+            korakObrazec.classList.remove('skrito');
+            email.focus();
+        });
+    </script>
+</body>
+
+</html>

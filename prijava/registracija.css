@@ -1,0 +1,65 @@
+/* Dve polji v eni vrsti (ime + priimek, šola + letnik) */
+.dva-polja {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+}
+
+/* Spustni seznami v istem slogu kot polja */
+.polje select {
+    width: 100%;
+    padding: 12px 34px 12px 14px;
+    font-family: var(--font-body);
+    font-size: 14px;
+    color: var(--ink);
+    background: var(--papir);
+    border: 1px solid var(--crta);
+    border-radius: 4px;
+    outline: none;
+    cursor: pointer;
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%23232E28'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 14px center;
+}
+
+.polje select:focus {
+    border: 1.5px solid var(--ink);
+}
+
+.polje select:invalid {
+    color: var(--siva);
+}
+
+/* Povezava v checkboxu */
+.checkbox label a {
+    color: var(--rdeca);
+    font-weight: 500;
+    text-decoration: none;
+}
+
+.checkbox label a:hover {
+    text-decoration: underline;
+}
+
+/* Napaka pri geslih */
+.napaka {
+    display: none;
+    font-size: 12px;
+    color: var(--rdeca);
+}
+
+.napaka.vidna {
+    display: block;
+}
+
+.polje input.napacno {
+    border: 1.5px solid var(--rdeca);
+}
+
+/* Telefon: polja eno pod drugim */
+@media (max-width: 500px) {
+    .dva-polja {
+        grid-template-columns: 1fr;
+    }
+}

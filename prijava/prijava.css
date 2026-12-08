@@ -1,0 +1,467 @@
+* {
+    box-sizing: border-box;
+}
+
+:root {
+    --font-heading: 'Fraunces', serif;
+    --font-body: 'DM Sans', sans-serif;
+    --font-mono: 'IBM Plex Mono', monospace;
+
+    --ink: #232E28;
+    --rdeca: #B5402D;
+    --siva: #5F6B62;
+    --ozadje: #F8F5EB;
+    --papir: #FFFEF8;
+    --zelena-ozadje: #DCE5D3;
+    --crta: #D9D6C9;
+}
+
+html, body {
+    margin: 0;
+    height: 100%;
+}
+
+body {
+    background: var(--ozadje);
+    font-family: var(--font-body);
+    color: var(--ink);
+}
+
+p, h1, h2, ul {
+    margin: 0;
+    padding: 0;
+}
+
+a {
+    color: inherit;
+}
+
+.all-content {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+
+.header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 40px;
+    border-bottom: 1px solid var(--crta);
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--font-heading);
+    font-weight: 600;
+    font-size: 22px;
+    text-decoration: none;
+    color: var(--ink);
+}
+
+.logo-ikona {
+    width: 22px;
+    height: 18px;
+    fill: var(--rdeca);
+}
+
+.header-desno {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    font-size: 14px;
+    color: var(--siva);
+}
+
+.gumb-registracija {
+    border: 1.5px solid var(--ink);
+    border-radius: 4px;
+    padding: 8px 14px;
+    text-decoration: none;
+    color: var(--ink);
+    font-weight: 700;
+    font-size: 14px;
+    background: var(--papir);
+}
+
+.gumb-registracija:hover {
+    background: var(--ink);
+    color: var(--ozadje);
+}
+
+.spodnji-del {
+    flex: 1;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+}
+
+.levo {
+    display: flex;
+    justify-content: center;
+    padding: 40px 40px 48px;
+}
+
+.prijavni-del {
+    width: 100%;
+    max-width: 420px;
+}
+
+.nazaj {
+    display: inline-block;
+    font-size: 14px;
+    text-decoration: none;
+    margin-bottom: 28px;
+}
+
+.nazaj:hover {
+    text-decoration: underline;
+}
+
+.oznaka {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--rdeca);
+    margin-bottom: 14px;
+}
+
+.naslov {
+    font-family: var(--font-heading);
+    font-weight: 600;
+    font-size: 56px;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    margin-bottom: 14px;
+}
+
+.naslov em {
+    font-style: italic;
+    color: var(--rdeca);
+}
+
+.podnaslov {
+    font-size: 16px;
+    line-height: 1.5;
+    color: var(--siva);
+    margin-bottom: 28px;
+}
+
+
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.polje {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.polje label {
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.polje-vrstica {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+}
+
+.pozabljeno-geslo {
+    font-size: 12px;
+    color: var(--rdeca);
+    text-decoration: none;
+}
+
+.pozabljeno-geslo:hover {
+    text-decoration: underline;
+}
+
+.polje input {
+    width: 100%;
+    padding: 12px 14px;
+    font-family: var(--font-body);
+    font-size: 14px;
+    color: var(--ink);
+    background: var(--papir);
+    border: 1px solid var(--crta);
+    border-radius: 4px;
+    outline: none;
+}
+
+.polje input::placeholder {
+    color: var(--siva);
+}
+
+.polje input:focus {
+    border: 1.5px solid var(--ink);
+}
+
+.geslo-ovoj {
+    position: relative;
+}
+
+.geslo-ovoj input {
+    padding-right: 80px;
+}
+
+.pokazi {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--ink);
+    cursor: pointer;
+}
+
+
+.checkbox {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.checkbox input {
+    width: 16px;
+    height: 16px;
+    margin: 0;
+    accent-color: var(--ink);
+    cursor: pointer;
+}
+
+.checkbox label {
+    font-size: 13px;
+    cursor: pointer;
+}
+
+
+.gumb-glavni,
+.gumb-drugi {
+    width: 100%;
+    padding: 12px;
+    font-family: var(--font-body);
+    font-size: 14px;
+    font-weight: 700;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.gumb-glavni {
+    background: var(--rdeca);
+    color: var(--papir);
+    border: 1.5px solid var(--rdeca);
+}
+
+.gumb-glavni:hover {
+    background: #9C3524;
+}
+
+.gumb-drugi {
+    background: var(--papir);
+    color: var(--ink);
+    border: 1.5px solid var(--ink);
+}
+
+.gumb-drugi:hover {
+    background: var(--ink);
+    color: var(--papir);
+}
+
+
+
+.registracija-spodaj {
+    margin-top: 24px;
+    font-size: 13px;
+    color: var(--siva);
+}
+
+.registracija-spodaj a {
+    color: var(--rdeca);
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.registracija-spodaj a:hover {
+    text-decoration: underline;
+}
+
+
+.desno {
+    background: var(--zelena-ozadje);
+    display: flex;
+    flex-direction: column;
+    padding: 36px 40px 40px;
+}
+
+.drobtinice {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--siva);
+}
+
+.desno-vsebina {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    padding: 40px 0;
+}
+
+
+.slogan-velik {
+    max-width: 480px;
+}
+
+.slogan-oznaka {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--rdeca);
+    margin-bottom: 18px;
+}
+
+.slogan-naslov {
+    font-family: var(--font-heading);
+    font-weight: 600;
+    font-size: 72px;
+    line-height: 1;
+    letter-spacing: -0.025em;
+    color: var(--ink);
+    margin-bottom: 24px;
+}
+
+.slogan-naslov em {
+    font-style: italic;
+    color: var(--rdeca);
+}
+
+.slogan-opis {
+    font-size: 16px;
+    line-height: 1.6;
+    color: var(--siva);
+    max-width: 400px;
+    padding-bottom: 32px;
+    margin-bottom: 28px;
+    border-bottom: 1.5px solid var(--ink);
+}
+
+.lastnosti {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.lastnosti li {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.lastnost-stevilka {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--rdeca);
+}
+
+.lastnosti p {
+    font-family: var(--font-heading);
+    font-weight: 600;
+    font-size: 17px;
+    line-height: 1.2;
+    color: var(--ink);
+}
+
+.lastnosti p span {
+    font-style: italic;
+    font-weight: 400;
+    color: var(--siva);
+}
+
+.desno-noga {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--siva);
+}
+
+
+.footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 40px;
+    border-top: 1px solid var(--crta);
+    font-size: 13px;
+    color: var(--siva);
+}
+
+.footer-povezave {
+    display: flex;
+    gap: 24px;
+}
+
+.footer-povezave a {
+    text-decoration: none;
+    color: var(--siva);
+}
+
+.footer-povezave a:hover {
+    color: var(--ink);
+}
+
+@media (max-width: 1100px) {
+    .slogan-naslov {
+        font-size: 56px;
+    }
+}
+
+@media (max-width: 900px) {
+    .spodnji-del {
+        grid-template-columns: 1fr;
+    }
+
+    .desno {
+        display: none;     
+    }
+}
+
+@media (max-width: 500px) {
+    .header,
+    .footer {
+        padding: 12px 16px;
+    }
+
+    .header-desno p {
+        display: none;
+    }
+
+    .levo {
+        padding: 28px 20px;
+    }
+
+    .naslov {
+        font-size: 42px;
+    }
+
+    .footer {
+        flex-direction: column;
+        gap: 8px;
+    }
+}

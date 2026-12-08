@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="sl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400;1,9..144,600&family=DM+Sans:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="prijava.css">
+    <link rel="stylesheet" href="registracija.css">
+    <title>Registracija – rob.</title>
+</head>
+
+<body>
+    <div class="all-content">
+
+        <!-- GLAVA -->
+        <header class="header">
+            <a href="index.html" class="logo">
+                <svg class="logo-ikona" viewBox="0 0 24 20" aria-hidden="true">
+                    <path d="M1 2h8a3 3 0 0 1 3 3v14a2.5 2.5 0 0 0-2.5-2.5H1z" />
+                    <path d="M23 2h-8a3 3 0 0 0-3 3v14a2.5 2.5 0 0 1 2.5-2.5H23z" />
+                </svg>
+                rob.
+            </a>
+            <div class="header-desno">
+                <p>Že imaš račun?</p>
+                <a href="prijava.html" class="gumb-registracija">Prijava</a>
+            </div>
+        </header>
+
+        <main class="spodnji-del">
+
+            <!-- LEVO: OBRAZEC -->
+            <section class="levo">
+                <div class="prijavni-del">
+
+                    <a href="index.html" class="nazaj">← Nazaj na začetno stran</a>
+
+                    <p class="oznaka">Registracija</p>
+                    <h1 class="naslov">Pridruži se<br><em>polici.</em></h1>
+                    <p class="podnaslov">Ustvari račun in začni deliti ter shranjevati učna gradiva.</p>
+
+                    <form action="" id="obrazec">
+
+                        <div class="dva-polja">
+                            <div class="polje">
+                                <label for="ime">Ime</label>
+                                <input type="text" id="ime" placeholder="Ana" required>
+                            </div>
+                            <div class="polje">
+                                <label for="priimek">Priimek</label>
+                                <input type="text" id="priimek" placeholder="Novak" required>
+                            </div>
+                        </div>
+
+                        <div class="polje">
+                            <label for="email">Šolska e-pošta</label>
+                            <input type="email" id="email" placeholder="ime.priimek@sola.si" required>
+                        </div>
+
+                        <div class="dva-polja">
+                            <div class="polje">
+                                <label for="sola">Šola</label>
+                                <select id="sola" required>
+                                    <option value="" disabled selected>Izberi šolo</option>
+                                    <option>Gimnazija</option>
+                                    <option>Srednja tehniška šola</option>
+                                    <option>Srednja ekonomska šola</option>
+                                    <option>Drugo</option>
+                                </select>
+                            </div>
+                            <div class="polje">
+                                <label for="letnik">Letnik</label>
+                                <select id="letnik" required>
+                                    <option value="" disabled selected>Izberi</option>
+                                    <option>1. letnik</option>
+                                    <option>2. letnik</option>
+                                    <option>3. letnik</option>
+                                    <option>4. letnik</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="polje">
+                            <label for="geslo">Geslo</label>
+                            <div class="geslo-ovoj">
+                                <input type="password" id="geslo" placeholder="Vsaj 8 znakov" minlength="8" required>
+                                <button type="button" class="pokazi" data-za="geslo">Pokaži</button>
+                            </div>
+                        </div>
+
+                        <div class="polje">
+                            <label for="geslo2">Ponovi geslo</label>
+                            <div class="geslo-ovoj">
+                                <input type="password" id="geslo2" placeholder="Ponovno vnesi geslo" required>
+                                <button type="button" class="pokazi" data-za="geslo2">Pokaži</button>
+                            </div>
+                            <p class="napaka" id="napaka">Gesli se ne ujemata.</p>
+                        </div>
+
+                        <div class="checkbox">
+                            <input type="checkbox" id="pogoji" required>
+                            <label for="pogoji">Strinjam se s <a href="">pogoji uporabe</a></label>
+                        </div>
+
+                        <button type="submit" class="gumb-glavni">Ustvari račun</button>
+
+                    </form>
+
+                    <p class="registracija-spodaj">
+                        Že imaš račun? <a href="prijava.html">Prijavi se</a>
+                    </p>
+
+                </div>
+            </section>
+
+            <!-- DESNO: SLOGAN -->
+            <aside class="desno">
+                <p class="drobtinice">rob &nbsp;/&nbsp; nov račun</p>
+
+                <div class="desno-vsebina">
+                    <div class="slogan-velik">
+                        <p class="slogan-oznaka">Izmenjava učnih gradiv</p>
+
+                        <h2 class="slogan-naslov">
+                            Od dijaka<br>
+                            <em>do dijaka.</em>
+                        </h2>
+
+                        <p class="slogan-opis">
+                            Zapiski, formule in vaje iz različnih šol na enem mestu –
+                            urejeni po predmetih in letnikih, da se lahko učiš
+                            pametneje, ne dlje.
+                        </p>
+
+                        <ul class="lastnosti">
+                            <li>
+                                <span class="lastnost-stevilka">01</span>
+                                <p>Po predmetih<br><span>in letnikih</span></p>
+                            </li>
+                            <li>
+                                <span class="lastnost-stevilka">02</span>
+                                <p>Deli svoje<br><span>zapiske</span></p>
+                            </li>
+                            <li>
+                                <span class="lastnost-stevilka">03</span>
+                                <p>Vedno<br><span>brezplačno</span></p>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <p class="desno-noga">rob. &nbsp;—&nbsp; tvoj rob v zvezku, samo digitalen.</p>
+            </aside>
+
+        </main>
+
+        <!-- NOGA -->
+        <footer class="footer">
+            <p>Izmenjava učnih gradiv med dijaki.</p>
+            <nav class="footer-povezave">
+                <a href="kontakt.html">Kontakt</a>
+                <a href="pogoji-uporabe.html">Pogoji uporabe</a>
+                <a href="politika-zasebnosti.html">Politika zasebnosti</a>
+            </nav>
+        </footer>
+
+    </div>
+
+    <script>
+        // Pokaži / skrij geslo (za obe polji)
+        document.querySelectorAll('.pokazi').forEach(gumb => {
+            gumb.addEventListener('click', () => {
+                const polje = document.getElementById(gumb.dataset.za);
+                const skrito = polje.type === 'password';
+                polje.type = skrito ? 'text' : 'password';
+                gumb.textContent = skrito ? 'Skrij' : 'Pokaži';
+            });
+        });
+
+        // Preveri, ali se gesli ujemata
+        const obrazec = document.getElementById('obrazec');
+        const geslo = document.getElementById('geslo');
+        const geslo2 = document.getElementById('geslo2');
+        const napaka = document.getElementById('napaka');
+
+        function preveriGesli() {
+            const neujemata = geslo2.value !== '' && geslo.value !== geslo2.value;
+            napaka.classList.toggle('vidna', neujemata);
+            geslo2.classList.toggle('napacno', neujemata);
+            return !neujemata;
+        }
+
+        geslo.addEventListener('input', preveriGesli);
+        geslo2.addEventListener('input', preveriGesli);
+
+        obrazec.addEventListener('submit', (e) => {
+            if (!preveriGesli()) {
+                e.preventDefault();
+                geslo2.focus();
+            }
+        });
+    </script>
+</body>
+
+</html>

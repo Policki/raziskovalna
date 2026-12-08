@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="sl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400;1,9..144,600&family=DM+Sans:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="prijava.css">
+    <title>Prijava – rob.</title>
+</head>
+
+<body>
+    <div class="all-content">
+
+        <!-- GLAVA -->
+        <header class="header">
+            <a href="index.html" class="logo">
+                <svg class="logo-ikona" viewBox="0 0 24 20" aria-hidden="true">
+                    <path d="M1 2h8a3 3 0 0 1 3 3v14a2.5 2.5 0 0 0-2.5-2.5H1z" />
+                    <path d="M23 2h-8a3 3 0 0 0-3 3v14a2.5 2.5 0 0 1 2.5-2.5H23z" />
+                </svg>
+                rob.
+            </a>
+            <div class="header-desno">
+                <p>Še nimaš računa?</p>
+                <a href="registracija.html" class="gumb-registracija">Registracija</a>
+            </div>
+        </header>
+
+        <main class="spodnji-del">
+
+            <!-- LEVO: OBRAZEC -->
+            <section class="levo">
+                <div class="prijavni-del">
+
+                    <a href="index.html" class="nazaj">← Nazaj na začetno stran</a>
+
+                    <p class="oznaka">Prijava</p>
+                    <h1 class="naslov">Lepo, da si<br><em>spet tu.</em></h1>
+                    <p class="podnaslov">Prijavi se in odpri svoje zapiske ter shranjena gradiva.</p>
+
+                    <form action="">
+                        <div class="polje">
+                            <label for="email">E-pošta</label>
+                            <input type="email" id="email" placeholder="ime.priimek@sola.si" required>
+                        </div>
+
+                        <div class="polje">
+                            <div class="polje-vrstica">
+                                <label for="geslo">Geslo</label>
+                                <a href="pozabljeno-geslo.html" class="pozabljeno-geslo">Pozabljeno geslo?</a>
+                            </div>
+                            <div class="geslo-ovoj">
+                                <input type="password" id="geslo" placeholder="Vnesi geslo" required>
+                                <button type="button" class="pokazi" data-za="geslo">Pokaži</button>
+                            </div>
+                        </div>
+
+                        <div class="checkbox">
+                            <input type="checkbox" id="remember-me">
+                            <label for="remember-me">Zapomni si me</label>
+                        </div>
+
+                        <button type="submit" class="gumb-glavni">Prijava</button>
+
+
+                    <p class="registracija-spodaj">
+                        Še nimaš računa? <a href="registracija.html">Registriraj se</a>
+                    </p>
+
+                </div>
+            </section>
+
+            <aside class="desno">
+                <p class="drobtinice">rob &nbsp;/&nbsp; prijava</p>
+
+                <div class="desno-vsebina">
+                    <div class="slogan-velik">
+                        <p class="slogan-oznaka">Izmenjava učnih gradiv</p>
+
+                        <h2 class="slogan-naslov">
+                            Od dijaka<br>
+                            <em>do junaka.</em>
+                        </h2>
+
+                        <p class="slogan-opis">
+                            Zapiski, formule in vaje iz različnih šol na enem mestu –
+                            urejeni po predmetih in letnikih, da se lahko učiš
+                            pametneje, ne dlje.
+                        </p>
+
+                        <ul class="lastnosti">
+                            <li>
+                                <span class="lastnost-stevilka">01</span>
+                                <p>Po predmetih<br><span>in letnikih</span></p>
+                            </li>
+                            <li>
+                                <span class="lastnost-stevilka">02</span>
+                                <p>Deli svoje<br><span>zapiske</span></p>
+                            </li>
+                            <li>
+                                <span class="lastnost-stevilka">03</span>
+                                <p>Vedno<br><span>brezplačno</span></p>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <p class="desno-noga">rob. &nbsp;—&nbsp; tvoj rob v zvezku, samo digitalen.</p>
+            </aside>
+
+        </main>
+
+
+        <footer class="footer">
+            <p>Izmenjava učnih gradiv med dijaki.</p>
+            <nav class="footer-povezave">
+                <a href="kontakt.html">Kontakt</a>
+                <a href="pogoji-uporabe.html">Pogoji uporabe</a>
+                <a href="politika-zasebnosti.html">Politika zasebnosti</a>
+            </nav>
+        </footer>
+
+    </div>
+
+    <script>
+        document.querySelectorAll('.pokazi').forEach(gumb => {
+            gumb.addEventListener('click', () => {
+                const polje = document.getElementById(gumb.dataset.za);
+                const skrito = polje.type === 'password';
+                polje.type = skrito ? 'text' : 'password';
+                gumb.textContent = skrito ? 'Skrij' : 'Pokaži';
+            });
+        });
+    </script>
+</body>
+
+</html>
