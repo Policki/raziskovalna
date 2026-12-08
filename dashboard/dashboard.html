@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="sl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Fraunces:opsz,wght@9..144,600..700&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap">
+    <link rel="stylesheet" href="dashboard.css">
+    <script src="dashboard.js" defer></script>
+    <title>Domov · rob.</title>
+</head>
+
+<body>
+    <a class="skip-link" href="#vsebina">Preskoči na vsebino</a>
+
+    <header class="site-header" id="domov">
+        <div class="container header-content">
+            <a class="logo" href="#domov" aria-label="rob. – domov">
+                <span class="logo-mark" aria-hidden="true"></span>
+                <span>rob.</span>
+            </a>
+
+            <nav class="site-nav" aria-label="Glavna navigacija">
+                <a href="#domov" aria-current="page">Domov</a>
+                <a href="#razisci">Razišči gradiva</a>
+                <a href="#moja-gradiva">Moja gradiva</a>
+            </nav>
+
+            <div class="header-actions">
+                <button class="button button-primary" type="button" data-upload>
+                    <span aria-hidden="true">+</span> Naloži gradivo
+                </button>
+                <details class="profile">
+                    <summary aria-label="Profil uporabnice Maja">
+                        <span class="avatar" aria-hidden="true">M</span>
+                        <span class="profile-name">Maja</span>
+                    </summary>
+                    <div class="profile-menu">
+                        <a href="#polica">Knjižna polica</a>
+                        <a href="#moja-gradiva">Moja gradiva</a>
+                    </div>
+                </details>
+            </div>
+        </div>
+    </header>
+
+    <main class="container dashboard" id="vsebina" tabindex="-1">
+        <div class="welcome">
+            <p class="eyebrow">Tvoj učni prostor</p>
+            <h1>Živjo, Maja!</h1>
+            <p class="welcome-text">Kaj se boš danes učila?</p>
+        </div>
+
+        <div class="dashboard-grid">
+            <div class="dashboard-column">
+                <section class="featured" aria-labelledby="featured-title">
+                    <p class="eyebrow">Novo v zbirki</p>
+                    <h2 id="featured-title"></h2>
+                    <p class="material-meta" id="featured-meta"></p>
+                    <p class="featured-description" id="featured-description"></p>
+                    <button class="button button-primary" type="button" id="featured-open">
+                        Odpri gradivo <span aria-hidden="true">→</span>
+                    </button>
+                </section>
+
+                <section class="shelf" id="polica" aria-labelledby="shelf-title">
+                    <div class="section-heading">
+                        <h2 id="shelf-title" tabindex="-1">Tvoja polica</h2>
+                        <p class="eyebrow" id="shelf-count"></p>
+                    </div>
+                    <ul class="material-list" id="shelf-list" role="list"></ul>
+                    <p class="empty-state" id="shelf-empty" hidden>
+                        Polica je prazna. Med raziskovanjem odpri gradivo in ga shrani na polico.
+                    </p>
+                    <button class="text-button list-toggle" type="button" id="shelf-toggle"
+                        aria-controls="shelf-list" aria-expanded="false" hidden>
+                        <span data-expand="Vsa shranjena gradiva" data-collapse="Prikaži manj">Vsa shranjena gradiva</span>
+                        <span aria-hidden="true">→</span>
+                    </button>
+                </section>
+            </div>
+
+            <div class="dashboard-column">
+                <section class="catalog" id="razisci" aria-labelledby="catalog-title">
+                    <p class="eyebrow">Javna zbirka</p>
+                    <h2 id="catalog-title">Razišči gradiva</h2>
+                    <div class="search-controls" id="search-controls" role="search" aria-label="Iskanje gradiv">
+                        <div class="search-field">
+                            <span class="search-icon" aria-hidden="true"></span>
+                            <input type="search" id="material-search" aria-label="Poišči naslov ali ključno besedo"
+                                placeholder="Naslov ali ključna beseda">
+                        </div>
+                        <div class="filters">
+                            <div class="filter">
+                                <select name="subject" aria-label="Predmet" data-options>
+                                    <option value="">Predmet</option>
+                                </select>
+                            </div>
+                            <div class="filter">
+                                <select name="grade" aria-label="Letnik" data-options>
+                                    <option value="">Letnik</option>
+                                </select>
+                            </div>
+                            <div class="filter">
+                                <select name="kind" aria-label="Vrsta gradiva" data-options>
+                                    <option value="">Vrsta</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="visually-hidden" id="search-status" role="status"></p>
+                    <ul class="material-list" id="catalog-list" role="list"></ul>
+                    <p class="empty-state" id="catalog-empty" hidden>
+                        Gradiv, ki ustrezajo iskanju, ni. Poskusi z drugo ključno besedo ali spremeni filtre.
+                    </p>
+                    <button class="text-button list-toggle" type="button" id="catalog-toggle"
+                        aria-controls="catalog-list" aria-expanded="false">
+                        <span data-expand="Poglej vsa gradiva" data-collapse="Prikaži manj">Poglej vsa gradiva</span>
+                        <span aria-hidden="true">→</span>
+                    </button>
+                </section>
+
+                <section class="contributions" id="moja-gradiva" aria-labelledby="contributions-title">
+                    <p class="eyebrow">Tvoji prispevki</p>
+                    <h2 id="contributions-title" tabindex="-1">Deli, kar znaš.</h2>
+                    <p>Tudi tvoji zapiski lahko komu pomagajo.</p>
+                    <button class="button button-outline" type="button" data-upload>
+                        Naloži gradivo <span aria-hidden="true">→</span>
+                    </button>
+                    <ul class="material-list" id="contributions-list" role="list"
+                        aria-label="Tvoja dodana gradiva" hidden></ul>
+                </section>
+            </div>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-content">
+            <p>Od dijaka do dijaka.</p>
+            <div class="footer-links">
+                <button class="text-button" type="button" data-info="help">Pomoč</button>
+                <span aria-hidden="true">·</span>
+                <button class="text-button" type="button" data-info="privacy">Zasebnost</button>
+            </div>
+        </div>
+    </footer>
+
+    <template id="material-row-template">
+        <li>
+            <button type="button" class="material-row">
+                <span class="subject-icon" aria-hidden="true"></span>
+                <span class="material-info">
+                    <span class="material-title"></span>
+                    <span class="material-meta"></span>
+                </span>
+                <span class="material-format" aria-hidden="true">PDF <span>↗</span></span>
+            </button>
+        </li>
+    </template>
+
+    <dialog id="material-dialog" aria-labelledby="material-dialog-title">
+        <div class="dialog-heading">
+            <h2 id="material-dialog-title"></h2>
+            <button class="close-button" type="button" aria-label="Zapri gradivo" data-close>×</button>
+        </div>
+        <p class="material-meta" id="material-dialog-meta"></p>
+        <p class="dialog-description" id="material-description"></p>
+        <div class="dialog-actions">
+            <button class="button button-primary" type="button" id="save-material">Shrani na polico</button>
+            <a class="button button-outline" id="download-material" download hidden>Prenesi PDF</a>
+        </div>
+    </dialog>
+
+    <dialog id="upload-dialog" aria-labelledby="upload-title">
+        <div class="dialog-heading">
+            <h2 id="upload-title">Naloži gradivo</h2>
+            <button class="close-button" type="button" aria-label="Zapri obrazec" data-close>×</button>
+        </div>
+        <p class="dialog-description">Datoteka bo na voljo v tem brskalniku do osvežitve strani.</p>
+        <form class="upload-form" id="upload-form">
+            <label>Naslov
+                <input name="title" type="text" maxlength="80" pattern=".*\S.*" required autofocus>
+            </label>
+            <div class="form-grid">
+                <label>Predmet
+                    <select name="subject" data-options required><option value="">Izberi predmet</option></select>
+                </label>
+                <label>Letnik
+                    <select name="grade" data-options required><option value="">Izberi letnik</option></select>
+                </label>
+            </div>
+            <label>Vrsta gradiva
+                <select name="kind" data-options required><option value="">Izberi vrsto</option></select>
+            </label>
+            <label>Datoteka PDF
+                <input name="file" type="file" accept=".pdf,application/pdf" required>
+            </label>
+            <button class="button button-primary" type="submit">Dodaj za predogled</button>
+        </form>
+    </dialog>
+
+    <dialog id="info-dialog" aria-labelledby="info-title">
+        <div class="dialog-heading">
+            <h2 id="info-title"></h2>
+            <button class="close-button" type="button" aria-label="Zapri obvestilo" data-close>×</button>
+        </div>
+        <p class="dialog-description" id="info-description"></p>
+    </dialog>
+</body>
+
+</html>
